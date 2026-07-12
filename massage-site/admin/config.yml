@@ -1,0 +1,30 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "services"
+    label: "Услуги"
+    folder: "_data/services"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "ID", name: "id", widget: "string"}
+      - {label: "Название", name: "name", widget: "string"}
+      - {label: "Цена", name: "price", widget: "number"}
+      - {label: "Длительность", name: "duration", widget: "string"}
+      - {label: "Описание", name: "desc", widget: "text"}
+      - {label: "Популярно", name: "featured", widget: "boolean", default: false}
+
+  - name: "portfolio"
+    label: "Портфолио"
+    folder: "images/works"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Изображение", name: "image", widget: "image"}
+      - {label: "Название", name: "title", widget: "string", required: false}
+      - {label: "Описание", name: "description", widget: "text", required: false}
